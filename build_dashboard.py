@@ -149,8 +149,8 @@ TEMPLATE = """<!doctype html>
     <input type="search" id="fSearch" placeholder="Buscar por nombre...">
     <select id="fGrado"><option value="">Todos los grados</option></select>
     <div class="seg" id="fEstado">
-      <button data-v="" class="active">Todos</button>
-      <button data-v="presente">Activo</button>
+      <button data-v="">Todos</button>
+      <button data-v="presente" class="active">Activo</button>
       <button data-v="salio">Inactivo</button>
     </div>
     <div class="date-row">
@@ -184,7 +184,7 @@ function fmtShort(s){{
 }}
 function dateOnly(s){{ return s ? s.split(" ")[0] : null; }}
 
-let estadoFiltro = "";
+let estadoFiltro = "presente";
 let tabActual = "registro";
 
 const grados = [...new Set(DATA.map(r=>r.grado))].sort();
