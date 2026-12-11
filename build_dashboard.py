@@ -259,6 +259,7 @@ function renderRanking(){{
   const hasta = document.getElementById("rHasta").value;
   const acc = new Map();
   DATA.forEach(r=>{{
+    if((r.grado||"").trim().toLowerCase() === "rentado") return;
     const d = dateOnly(r.hora_ingreso_reportada);
     if(desde && d < desde) return;
     if(hasta && d > hasta) return;
